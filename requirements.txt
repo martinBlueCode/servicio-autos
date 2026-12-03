@@ -1,4 +1,6 @@
 streamlit>=1.67
 pandas>=2.0
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
 pytest>=8.0
 tzdata; sys_platform == "win32"

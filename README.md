@@ -25,13 +25,30 @@ Aplicación web para que los asesores de una agencia automotriz **agenden citas,
 
 Un detalle propio: cada paquete de mantenimiento lleva el nombre de una **montaña**; a mayor kilometraje, mayor altura (del Arayat al Everest).
 
+## Tecnologías
+
+| Tecnología | Para qué se usa |
+|---|---|
+| **Python** | Lenguaje de la app y de las reglas del taller |
+| **Streamlit** | Interfaz web: pantallas, formularios, botones y ventanas de confirmación |
+| **pandas** | Leer, cruzar y calcular los datos (búsquedas, historial, estadísticas) |
+| **Altair** | Gráficas de la sección de estadísticas |
+| **PostgreSQL en Supabase** | Base de datos en la nube; sus restricciones evitan duplicados y citas dobles |
+| **SQL** | Crear las tablas y guardar los cambios |
+| **SQLAlchemy** y **psycopg2** | Conectar Python con la base y guardar en transacciones |
+| **HTML, CSS y JavaScript** | Diseño de tarjetas y formato de los campos mientras se escribe |
+| **Pillow** | Cargar el ícono de la pestaña del navegador |
+| **pytest** | Pruebas automáticas |
+| **Git y GitHub** | Control de versiones y publicación del código |
+
 ## Lo técnico
 
 - **Reglas de negocio separadas de la interfaz:** citas, mantenimiento, precios y estadísticas son módulos de Python con **pruebas automáticas en pytest**.
-- **Escrituras seguras sobre CSV:** candado entre procesos y reemplazo atómico de archivos; los cambios de varios archivos se aplican completos o no se aplican.
+- **CSV o base de datos:** funciona con archivos CSV y, si se configura, con PostgreSQL en Supabase, sin cambiar las pantallas.
+- **Escrituras seguras:** en la base, cada cambio es una transacción y sus restricciones impiden la doble cita; en CSV, candado entre procesos y reemplazo atómico de archivos. Todo se aplica completo o no se aplica.
 - **Validación antes de guardar:** se vuelve a comprobar la disponibilidad justo antes de escribir.
 - **Precios con vigencia:** un cambio de precios no altera el valor de los servicios anteriores.
-- **Demostración siempre al día:** el botón «Resetear datos» recorre las fechas hasta hoy.
+- **Demostración siempre al día:** el botón «Resetear datos» recorre las fechas hasta hoy. Existe solo porque es una demostración con datos ficticios.
 
 ## Probarla en tu equipo
 
@@ -46,7 +63,9 @@ streamlit run src/app.py
 
 Al abrirla, pulsa **«Resetear datos»** para tener citas del día de hoy. Después busca `AUT-VUM` para ver una ficha con servicio vencido.
 
-Pruebas:
+Así trabaja con los CSV. Para usar Supabase: [instrucciones](docs/especificacion.md#base-de-datos-supabase).
+
+Pruebas (no se conectan a ninguna base):
 
 ```bash
 python -m pytest pruebas
@@ -57,7 +76,7 @@ python -m pytest pruebas
 ```
 src/            Interfaz (app.py) y reglas de negocio
 pruebas/        Pruebas con pytest
-datos/          CSV con los que trabaja la app
+datos/          CSV con los que trabaja la app si no hay base configurada
 datos_demo/     Copia limpia para «Resetear datos»
 herramientas/   Revisor de consistencia de los datos
 docs/           Especificación y capturas
@@ -71,7 +90,7 @@ Reglas completas y modelo de datos: [docs/especificacion.md](docs/especificacion
 
 **Pendiente:** agregar otro auto a un cliente existente, alta de modelos y registro de autos atendidos fuera del taller.
 
-**Limitación:** es una demostración sin inicio de sesión que guarda en archivos CSV; para un taller real haría falta autenticación y una base de datos.
+**Limitación:** es una demostración sin inicio de sesión; para un taller real haría falta autenticación y permisos por usuario.
 
 ## Autor
 

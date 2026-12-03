@@ -6,6 +6,9 @@ La app solo escribe de estas maneras, siempre después de que el usuario confirm
 - registrar un servicio realizado: agregar su fila y pasar su cita a CUMPLIDA en la misma escritura;
 - dar de alta un cliente nuevo: agregar una fila al final de clientes.csv, automoviles.csv e historial.csv (todo o nada).
 Nunca reordena ni borra filas, y no toca los demás CSV. («Resetear datos», en demo.py, es lo único que los reemplaza.)
+
+Con una base activa (usar_base; ver datos_supabase.py) estas mismas funciones leen y escriben en ella y no en los
+CSV, siempre que no se les pida otra carpeta.
 """
 
 import csv
@@ -105,9 +108,26 @@ ARCHIVOS = {
 }
 
 
+# Base de datos que sustituye a los CSV de CARPETA_DATOS (ver datos_supabase.py). None: se usan los CSV.
+_base = None
+
+
+def usar_base(base):
+    """Activa una base de datos en lugar de los CSV (None para volver a los CSV)."""
+    global _base
+    _base = base
+
+
+def _base_para(carpeta):
+    """La base activa si piden los datos de siempre; None si se usan CSV (o piden otra carpeta, como las pruebas)."""
+    return _base if carpeta == CARPETA_DATOS else None
+
+
 def firma_datos(carpeta=CARPETA_DATOS):
     """Fecha de modificación de cada CSV: sirve de llave de caché para que la
     app recargue los datos sola cuando un archivo cambia en disco."""
+    if base := _base_para(carpeta):
+        return base.firma_datos()
     return tuple((carpeta / archivo).stat().st_mtime_ns for archivo in ARCHIVOS.values())
 
 
@@ -139,6 +159,8 @@ def leer_tablas(carpeta=CARPETA_DATOS):
     ni convertir celdas vacías en NaN); solo los kilometrajes y los precios pasan a entero.
     Si un kilometraje no se puede convertir, lanza DatosInvalidos con el detalle.
     """
+    if base := _base_para(carpeta):
+        return base.leer_tablas()
     tablas = {}
     for nombre, archivo in ARCHIVOS.items():
         tablas[nombre] = pd.read_csv(
@@ -214,6 +236,9 @@ def agregar_fila_historial(fila, carpeta=CARPETA_DATOS):
     escritura no deja una fila a medias.
     Quien llama debe tener BLOQUEO_ESCRITURA y haber validado y confirmado la fila.
     """
+    if base := _base_para(carpeta):
+        base.agregar_fila_historial(fila)
+        return
     ruta = carpeta / ARCHIVOS["historial"]
     try:
         linea = linea_csv(fila, columnas_historial(carpeta))
@@ -235,6 +260,9 @@ def escribir_varios(textos, carpeta=CARPETA_DATOS):
     Primero escribe todos los temporales; si al cambiarlos por los originales uno falla, devuelve los que ya
     había cambiado. Así quedan todos nuevos o todos como estaban. Quien llama debe tener BLOQUEO_ESCRITURA.
     """
+    if base := _base_para(carpeta):
+        base.reemplazar_todo(textos)
+        return
     originales = {}
     for archivo in textos:
         ruta = carpeta / archivo
@@ -271,6 +299,9 @@ def agregar_alta(cliente, auto, cita, carpeta=CARPETA_DATOS):
     mitad nunca vea una fila que apunte a otra que todavía no existe. Quien llama debe tener
     BLOQUEO_ESCRITURA y haber validado y confirmado las filas.
     """
+    if base := _base_para(carpeta):
+        base.agregar_alta(cliente, auto, cita)
+        return
     try:
         textos = {}
         for tabla, fila in (("clientes", cliente), ("automoviles", auto), ("historial", cita)):
@@ -346,6 +377,8 @@ def _preparar_cambio_de_estado(texto, id_historial, estado_actual, estado_nuevo)
 
 def vista_cambio_de_estado(id_historial, estado_actual, estado_nuevo, carpeta=CARPETA_DATOS):
     """(linea_actual, linea_nueva) de la cita, tal como están y como quedarían. No escribe nada."""
+    if base := _base_para(carpeta):
+        return base.vista_cambio_de_estado(id_historial, estado_actual, estado_nuevo)
     with open(carpeta / ARCHIVOS["historial"], encoding="utf-8", newline="") as archivo:  # newline="": sin traducir saltos
         texto = archivo.read()
     lineas, posicion, linea_nueva = _preparar_cambio_de_estado(texto, id_historial, estado_actual, estado_nuevo)
@@ -360,6 +393,9 @@ def cambiar_estados_citas(cambios, carpeta=CARPETA_DATOS):
     misma carpeta y lo cambia por el original en un solo paso (os.replace), así nunca queda un historial.csv
     a medias. Quien llama debe tener BLOQUEO_ESCRITURA y haber validado y confirmado el cambio.
     """
+    if base := _base_para(carpeta):
+        base.cambiar_estados_citas(cambios)
+        return
     ids = [id_historial for id_historial, _, _ in cambios]
     if not ids or len(set(ids)) != len(ids):
         raise ValueError("La lista de citas a cambiar está vacía o repite una cita.")
@@ -389,6 +425,9 @@ def registrar_servicio_y_cumplir_cita(fila, id_cita, carpeta=CARPETA_DATOS):
     escribe nada; el resto del archivo queda byte por byte igual. Quien llama debe tener BLOQUEO_ESCRITURA y
     haber validado y confirmado el registro.
     """
+    if base := _base_para(carpeta):
+        base.registrar_servicio_y_cumplir_cita(fila, id_cita)
+        return
     ruta = carpeta / ARCHIVOS["historial"]
     try:
         with open(ruta, encoding="utf-8", newline="") as archivo:

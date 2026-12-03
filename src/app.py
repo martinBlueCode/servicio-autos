@@ -27,6 +27,7 @@ from busqueda import (
     nombre_completo,
 )
 import config
+import datos_supabase
 import demo
 import estadisticas
 import graficas
@@ -566,8 +567,8 @@ def confirmar_cancelacion(t, id_auto, pendiente, p):
     id_historial = pendiente["id_historial"]
     try:
         citas.vista_cancelacion(id_historial)  # solo comprueba que la cita se pueda cancelar; no se muestra
-    except citas.ErrorCita as error:
-        mostrar_errores(error.errores)
+    except (citas.ErrorCita, OSError) as error:  # OSError: no hay conexión con la base
+        mostrar_errores(getattr(error, "errores", [str(error)]))
         if st.button("Cerrar", key=p + "cerrar_error"):
             st.rerun()
         return
@@ -2018,9 +2019,10 @@ captura.activar()  # mayúsculas al escribir y celular con guiones
 e.encabezado(config.hoy())
 
 try:
+    datos_supabase.activar()  # Supabase si está en secrets.toml; si no, los CSV
     t = tablas()
-except DatosInvalidos as error:
-    # Un valor ilegible en un CSV (p. ej. un km vacío) se explica en pantalla en lugar de mostrar un traceback
+except (DatosInvalidos, OSError) as error:
+    # Un valor ilegible en un CSV (p. ej. un km vacío) o una base sin conexión se explican en pantalla
     st.error(f"No se pueden leer los datos. {error}", icon=":material/error:")
     st.stop()
 

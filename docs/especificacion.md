@@ -188,6 +188,34 @@ El botón «Resetear datos» (a la derecha del selector «Sección») deja los C
 
 El código está en `src/demo.py` (lógica pura y probada). Para cambiar la demostración de base se edita la copia de `datos_demo/`, no `datos/`.
 
+### Base de datos (Supabase)
+La app puede leer y escribir en una base PostgreSQL de Supabase en lugar de los CSV. Las pantallas y las reglas son las mismas.
+
+**Configuración:**
+1. Ejecutar `schema.sql` en el SQL Editor de Supabase e importar los 7 CSV en el orden que indica ese archivo. Si las tablas se crearon antes de que existiera la columna `orden`, ejecutar además `migracion_orden.sql`.
+2. Crear `.streamlit/secrets.toml` (nunca se sube a git):
+
+```toml
+[connections.supabase]
+dialect = "postgresql"
+host = "..."          # botón Connect de Supabase, «Session pooler»
+port = 5432
+database = "postgres"
+username = "postgres.REF_DEL_PROYECTO"
+password = "..."
+
+[connections.supabase.query]
+sslmode = "require"
+```
+
+3. `pip install -r requirements.txt` y ejecutar la app **desde la raíz del proyecto**.
+
+**Cuándo se usa:** con la sección `[connections.supabase]`, la base; sin ella, los CSV. Con `SERVICIO_AUTOS_DATOS` y en las pruebas, siempre CSV. Si la conexión está configurada pero falla, la app muestra el error y no cambia a los CSV.
+
+**Cómo escribe:** cada cambio es una transacción (todo o nada). Si la base lo rechaza (asesor con dos citas a la misma hora, auto con dos citas pendientes, cita ya cumplida, celular, placas o número de serie repetidos), la app lo explica en español y no guarda nada. «Resetear datos» borra las 7 tablas y carga la demostración al día. Un cambio hecho desde otro equipo tarda hasta 30 segundos en verse. La regla del kilometraje mayor que el anterior la revisa la app, no la base.
+
+El código está en `src/datos_supabase.py`.
+
 ## Flujo de uso
 
 1. El asesor ingresa el **ID del cliente** (`CL-XXXXX`) o lo **busca por nombre** en tiempo real. Si es un cliente nuevo, lo **registra** primero.
