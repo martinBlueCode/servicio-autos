@@ -1,0 +1,17 @@
+id_servicio,kilometraje_servicio,descripcion,montana,pais,altura_m
+SRV-ARY,10000,"Cambio de aceite y filtro, revisión de niveles, inspección visual de frenos y suspensión, rotación de llantas.",Arayat,Filipinas,1026
+SRV-VSB,20000,"Lo del básico + filtro de aire del motor y de cabina, revisión o cambio de líquido de frenos.",Vesubio,Italia,1281
+SRV-OLM,30000,"Lo del básico + revisión de pastillas de freno y batería, alineación y balanceo.",Olimpo,Grecia,2918
+SRV-ETN,40000,"Lo del básico + bujías (según modelo), anticongelante, filtros de aire y cabina, líquido de frenos.",Etna,Italia,3357
+SRV-FJI,50000,"Lo del básico + cambio de balatas, filtro de combustible.",Fuji,Japón,3776
+SRV-MTB,60000,"Lo del básico + banda o correa de distribución y accesorios, filtros, líquido de frenos.",Mont Blanc,Francia/Italia,4808
+SRV-ORZ,70000,"Lo del básico + revisión de amortiguadores, alineación y balanceo.",Pico de Orizaba,México,5636
+SRV-KLM,80000,"Lo del básico + bujías, anticongelante, filtros, líquido de frenos, revisión de transmisión.",Kilimanjaro,Tanzania,5895
+SRV-DNL,90000,"Lo del básico + pastillas y discos de freno, filtro de combustible, revisión de batería.",Denali,"Alaska, EE. UU.",6190
+SRV-ILM,100000,"Lo del básico + aceite de transmisión, revisión mayor de componentes mecánicos y suspensión.",Illimani,Bolivia,6438
+SRV-ACN,110000,"Lo del básico + alineación y balanceo, revisión del sistema de escape.",Aconcagua,Argentina,6961
+SRV-ANN,120000,"Lo del básico + bujías, banda de distribución, anticongelante, líquido de frenos, filtros.",Annapurna,Nepal,8091
+SRV-MKL,130000,"Lo del básico + frenos completos, filtro de combustible, amortiguadores.",Makalu,Nepal/China,8485
+SRV-LHT,140000,"Lo del básico + prueba de compresión del motor, anticongelante, líquido de dirección.",Lhotse,Nepal/China,8516
+SRV-K2P,150000,"Lo del básico + alineación y balanceo, revisión de batería y amortiguadores.",K2,Pakistán/China,8611
+SRV-EVR,160000,"Servicio mayor: aceite de transmisión y diferencial, suspensión completa, bujías, todos los filtros y revisión general.",Everest,Nepal/China,8849

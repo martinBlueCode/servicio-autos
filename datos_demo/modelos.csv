@@ -1,0 +1,52 @@
+id_modelo,marca,modelo,segmento,cilindros,clase_precio
+MD-WD3Q3,Ford,Bronco,SUV,6,V6
+MD-WZ34W,Ford,Bronco Raptor,SUV,6,V6
+MD-YYHJ9,Ford,Bronco Sport,SUV,4,ESTANDAR
+MD-ZD6JY,Ford,Courier,Pickup,4,ESTANDAR
+MD-3U8I9,Ford,Crown Victoria,Sedán,8,V8
+MD-7EDFB,Ford,E-Series,Van,8,V8
+MD-XSRKP,Ford,E-Transit,Eléctrico,0,ELECTRICO
+MD-JP7RS,Ford,EcoSport,SUV,4,ESTANDAR
+MD-S1VR7,Ford,Edge,SUV,4,ESTANDAR
+MD-SAAVO,Ford,Edge ST,SUV,6,V6
+MD-729SC,Ford,Escape,SUV,4,ESTANDAR
+MD-EUSDN,Ford,Escape Hybrid,SUV,4,ESTANDAR
+MD-E4ZJS,Ford,Escort,Compacto,4,COMPACTO
+MD-0DENI,Ford,Excursion,SUV,8,V8
+MD-ZUAZN,Ford,Expedition,SUV,6,V6
+MD-8R533,Ford,Expedition Max,SUV,6,V6
+MD-MUKQ5,Ford,Explorer,SUV,6,V6
+MD-QJHUO,Ford,Explorer Sport Trac,Pickup,6,V6
+MD-RJWIR,Ford,F-150 Lightning,Eléctrico,0,ELECTRICO
+MD-8DLYD,Ford,F-250 Super Duty,Pickup,8,V8
+MD-F39LG,Ford,F-350 Super Duty,Pickup,8,V8
+MD-9LVVW,Ford,F-450 Super Duty,Pickup,8,V8
+MD-I5WQQ,Ford,Fiesta,Subcompacto,4,COMPACTO
+MD-79TUY,Ford,Figo,Subcompacto,3,COMPACTO
+MD-9432I,Ford,Flex,SUV,6,V6
+MD-BT3RE,Ford,Focus,Compacto,4,COMPACTO
+MD-SI69Z,Ford,Freestar,Minivan,6,V6
+MD-L2SR5,Ford,Fusion,Sedán,4,ESTANDAR
+MD-BUGEJ,Ford,Fusion Hybrid,Sedán,4,ESTANDAR
+MD-SRF7M,Ford,GT,Deportivo,6,V6
+MD-AV3MN,Ford,Ikon,Subcompacto,4,COMPACTO
+MD-ARPTI,Ford,Ka,Subcompacto,3,COMPACTO
+MD-BS8CI,Ford,Kuga,SUV,4,ESTANDAR
+MD-011VI,Ford,Lobo,Pickup,6,V6
+MD-XPIJ7,Ford,Lobo Raptor,Pickup,6,V6
+MD-IVU2T,Ford,Maverick,Pickup,4,ESTANDAR
+MD-T1IYU,Ford,Modelo de prueba,Prueba,4,ESTANDAR
+MD-EUBKR,Ford,Mondeo,Sedán,4,ESTANDAR
+MD-AIEBZ,Ford,Mustang,Deportivo,8,V8
+MD-NAK72,Ford,Mustang Mach 1,Deportivo,8,V8
+MD-5DWQR,Ford,Mustang Mach-E,Eléctrico,0,ELECTRICO
+MD-7TQP3,Ford,Puma,SUV,4,ESTANDAR
+MD-ESS4D,Ford,Ranger,Pickup,4,ESTANDAR
+MD-68Y32,Ford,Ranger Raptor,Pickup,6,V6
+MD-QKXI2,Ford,Taurus,Sedán,6,V6
+MD-POVRE,Ford,Territory,SUV,4,ESTANDAR
+MD-X8R16,Ford,Thunderbird,Deportivo,8,V8
+MD-PKJBX,Ford,Transit,Van,6,V6
+MD-PXALM,Ford,Transit Connect,Van,4,ESTANDAR
+MD-QON1A,Ford,Transit Custom,Van,4,ESTANDAR
+MD-FL08A,Ford,Windstar,Minivan,6,V6

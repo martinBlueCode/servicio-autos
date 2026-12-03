@@ -1,0 +1,4 @@
+streamlit>=1.67
+pandas>=2.0
+pytest>=8.0
+tzdata; sys_platform == "win32"

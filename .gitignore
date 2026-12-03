@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Temporales (incluye los que usa la app al escribir los CSV)
+*.tmp
+*.bak
+*.log
+*.lock
+tmp/
+temp/
+
+# Secretos: nunca se suben
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Configuración personal del editor y de asistentes de IA
+.vscode/
+.idea/
+.claude/
+.agents/
+CLAUDE.md
+herramientas/hook_revisar_historial.py
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Capturas de prueba (las del README sí se suben: están en docs/img/)
+docs/capturas/
+
+# Respaldo del formato anterior de los datos
+datos_respaldo_original/
+
+# Originales de imágenes: la app no los usa y alguno lleva logotipos de marcas
+src/images/

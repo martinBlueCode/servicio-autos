@@ -1,0 +1,7 @@
+id_asesor,nombre,apellido_paterno,apellido_materno,telefono_celular,correo,fecha_alta,activo
+AS-R7T2M,Ramón,Treviño,Garza,5513427781,ramon.trevino@ejemplo.com,2015-09-01,SI
+AS-B4N8Q,Benito,Ochoa,Lara,5520984416,benito.ochoa@ejemplo.com,2015-09-01,SI
+AS-A9V3K,Antonio,Villaseñor,Ruiz,5537716025,antonio.villasenor@ejemplo.com,2015-10-01,SI
+AS-G2Z6W,Guillermo,Zúñiga,Paredes,5541298837,guillermo.zuniga@ejemplo.com,2015-12-01,SI
+AS-L5A1P,Guadalupe,Arellano,Fuentes,5558063392,guadalupe.arellano@ejemplo.com,2016-03-01,SI
+AS-J8C4D,Julio,Cázares,Medina,5562479150,julio.cazares@ejemplo.com,2016-11-01,SI

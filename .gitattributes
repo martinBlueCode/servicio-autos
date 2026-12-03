@@ -1,0 +1,2 @@
+# Los CSV se guardan y se descargan byte por byte (fin de línea LF), sin que git los convierta
+*.csv -text

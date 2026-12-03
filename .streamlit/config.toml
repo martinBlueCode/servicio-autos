@@ -1,0 +1,44 @@
+# Tema «Azul acero»: paleta sobria de azules para la app de servicio.
+# Streamlit lo lee al arrancar (streamlit run src/app.py desde la raíz del proyecto).
+
+[theme]
+base = "light"
+primaryColor = "#1F4E8C"
+backgroundColor = "#F4F6F9"
+secondaryBackgroundColor = "#E8F0FA"
+textColor = "#1B2633"
+linkColor = "#1F4E8C"
+borderColor = "#D6DEE8"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+font = "sans-serif"
+headingFontWeights = 700
+dataframeHeaderBackgroundColor = "#1F4E8C"
+dataframeHeaderTextColor = "#FFFFFF"
+
+# Colores de estado (st.error, st.success, st.warning, st.info)
+redColor = "#A12C22"
+redBackgroundColor = "#FBEAEA"
+redTextColor = "#6E1D16"
+greenColor = "#1D6B45"
+greenBackgroundColor = "#E6F2EB"
+greenTextColor = "#14492F"
+orangeColor = "#8A5300"
+orangeBackgroundColor = "#FFF3DC"
+orangeTextColor = "#5E3900"
+yellowColor = "#8A5300"
+yellowBackgroundColor = "#FFF3DC"
+yellowTextColor = "#5E3900"
+blueColor = "#1F4E8C"
+blueBackgroundColor = "#E8F0FA"
+blueTextColor = "#0F2A4A"
+
+[server]
+# Sirve los archivos de src/static/ en /app/static/ (imagen de fondo de la página)
+enableStaticServing = true
+# Recarga la página sola al guardar un cambio en el código (sin pulsar «Rerun»)
+runOnSave = true
+
+[browser]
+gatherUsageStats = false
