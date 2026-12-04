@@ -24,11 +24,13 @@ TEXTO = "#1B2633"
 TEXTO_SUAVE = "#556476"
 
 # Imagen de fondo de toda la pantalla: copia ligera de src/images/lobo-1.jpg en src/static/
-# (Streamlit la sirve en /app/static/ por enableStaticServing en .streamlit/config.toml).
+# (Streamlit la sirve en app/static/ por enableStaticServing en .streamlit/config.toml).
+# Las direcciones van SIN «/» al inicio: en Streamlit Cloud la app vive en una subcarpeta del dominio
+# (/~/+/) y con la barra las imágenes se piden a la raíz y no cargan.
 # OPACIDAD_FONDO = cuánto se ve la imagen: 0.25 = 25 % (el resto se aclara con el color de la página).
-IMAGEN_FONDO = "/app/static/fondo.jpg"
+IMAGEN_FONDO = "app/static/fondo.jpg"
 # Logo del encabezado: copia ligera de src/images/logo-1.jpg
-IMAGEN_LOGO = "/app/static/logo.svg"
+IMAGEN_LOGO = "app/static/logo.svg"
 OPACIDAD_FONDO = 0.65  # 35 % de transparencia
 # NEGRO_FONDO = capa negra encima de la imagen: 0.40 = 40 % de negro (la oscurece).
 NEGRO_FONDO = 0.00
