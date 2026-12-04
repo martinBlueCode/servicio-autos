@@ -477,7 +477,7 @@ servicio-autos/
 │   ├── demo.py          # «Resetear datos»: pone la demostración al día para la fecha de hoy
 │   ├── estadisticas.py  # Cálculos de la sección Estadísticas (autos, ventas, asesores, clientes, citas)
 │   ├── graficas.py      # Gráficas de Estadísticas (Altair)
-│   └── static/          # Copias ligeras que sirve la app: fondo.jpg (fondo de pantalla) y logo.svg (silueta blanca del auto del encabezado), más favicon.png (ícono de la pestaña)
+│   └── static/          # Copias ligeras que sirve la app: fondo.jpg (fondo de pantalla) y logo.svg (logo de martinBlue del encabezado), más favicon.png (ícono de la pestaña)
 ├── pruebas/             # Pruebas con pytest
 ├── herramientas/        # Revisor de consistencia de historial.csv
 ├── requirements.txt

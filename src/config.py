@@ -6,9 +6,9 @@ from functools import cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-# Nombre que se muestra en el encabezado y en la pestaña del navegador
+# Nombre de la app en la pestaña del navegador (el encabezado muestra el logo y «Agencia de servicio»)
 NOMBRE_APP = "Servicio y mantenimiento martinBlue"
-# Parte final del nombre que el encabezado resalta (más grande y en amarillo-naranja)
+# Marca propia, escrita en el logo del encabezado
 NOMBRE_MARCA = "martinBlue"
 
 # Carpeta de los CSV. Con la variable de entorno SERVICIO_AUTOS_DATOS se puede

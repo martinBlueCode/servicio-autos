@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from config import NOMBRE_APP, NOMBRE_MARCA
+from config import NOMBRE_MARCA
 
 # Paleta (igual que .streamlit/config.toml)
 AZUL_MARINO = "#0F2A4A"
@@ -29,7 +29,7 @@ TEXTO_SUAVE = "#556476"
 # (/~/+/) y con la barra las imágenes se piden a la raíz y no cargan.
 # OPACIDAD_FONDO = cuánto se ve la imagen: 0.25 = 25 % (el resto se aclara con el color de la página).
 IMAGEN_FONDO = "app/static/fondo.jpg"
-# Logo del encabezado: copia ligera de src/images/logo-1.jpg
+# Logo del encabezado: copia de src/images/logo-martinBlue-sin-fondo.svg
 IMAGEN_LOGO = "app/static/logo.svg"
 OPACIDAD_FONDO = 0.65  # 35 % de transparencia
 # NEGRO_FONDO = capa negra encima de la imagen: 0.40 = 40 % de negro (la oscurece).
@@ -101,26 +101,27 @@ CSS = f"""
    El margen superior evita el encabezado fijo de Streamlit (3.75rem), que si no tapa el título. */
 [data-testid="stMainBlockContainer"] {{ background: rgba(255, 255, 255, {OPACIDAD_PANEL}); border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 16px; max-width: 1200px; margin: 4.25rem auto 2rem; padding: 1.5rem clamp(0.75rem, 3vw, 2rem) 2rem; }}
+/* Tres columnas: logo a la izquierda, «Agencia de servicio» al centro y fecha a la derecha. Las de los
+   lados miden lo mismo (1fr), así el texto queda en el centro exacto de la barra */
 .sa-encabezado {{ background: {AZUL_MARINO}; color: #FFFFFF; border-radius: 12px; padding: 14px 20px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }}
-.sa-marca {{ display: flex; align-items: center; gap: 12px; }}
-/* Logo del encabezado: solo la silueta del auto en blanco, directo sobre el azul (sin recuadro).
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px 16px; }}
+/* Logo del encabezado: el de martinBlue (ícono y nombre), directo sobre el azul (sin recuadro).
    El alto es fijo y el ancho se ajusta solo a la proporción de la imagen */
-.sa-logo {{ height: 67px; flex: none; display: flex; opacity: 0.85; }} /* 15 % de transparencia */
+.sa-logo {{ height: 68px; justify-self: start; display: flex; opacity: 0.85; }} /* 15 % de transparencia */
 .sa-logo img {{ height: 100%; width: auto; max-width: 100%; display: block; object-fit: contain; }}
-/* En celular todo el encabezado va centrado y apilado: logo arriba, «Servicio y mantenimiento» debajo,
-   «martinBlue» en su propia línea y después el subtítulo y la fecha */
-@media (max-width: 640px) {{
-  .sa-encabezado {{ justify-content: center; text-align: center; }}
-  .sa-logo {{ height: 51px; }}
-  .sa-marca {{ flex-direction: column; align-items: center; gap: 10px; }}
-  .sa-encabezado .sa-titulo-app {{ font-size: calc(clamp(1.125rem, 5.6vw, 1.5rem) - 4pt); }} /* 4 pt menos */
-  .sa-encabezado .sa-marca-nombre {{ display: block; font-size: clamp(1.75rem, 9vw, 2.25rem); }}
+/* «Agencia de servicio»: el mismo gris (y la misma transparencia) que las letras «martin» del logo */
+.sa-titulo-app {{ text-align: center; font-size: calc(1.25rem + 9pt); font-weight: 600; color: #E2E8F0;
+  opacity: 0.85; line-height: 1.2; }}
+.sa-fecha {{ justify-self: end; text-align: right; font-size: 0.875rem; color: #B9C8DB; }}
+/* Si no caben en una fila, todo el encabezado va centrado y apilado: logo, texto y fecha */
+@media (max-width: 1100px) {{
+  .sa-encabezado {{ grid-template-columns: 1fr; justify-items: center; }}
+  .sa-logo, .sa-fecha {{ justify-self: center; text-align: center; }}
 }}
-.sa-titulo-app {{ font-size: calc(1.25rem + 10pt); font-weight: 700; line-height: 1.2; }}
-.sa-marca-nombre {{ font-size: calc(1.25rem + 5px + 10pt); font-weight: 700; color: {AMARILLO_NARANJA}; }}
-.sa-subtitulo-app {{ font-size: calc(0.875rem + 3pt); color: #B9C8DB; }}
-.sa-fecha {{ font-size: 0.875rem; color: #B9C8DB; }}
+@media (max-width: 640px) {{
+  .sa-logo {{ height: 51px; }}
+  .sa-titulo-app {{ font-size: 1.5rem; }}
+}}
 .sa-chips {{ display: flex; flex-wrap: wrap; gap: 8px; }}
 .sa-chip {{ display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
   font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }}
@@ -395,22 +396,13 @@ def fecha_larga(fecha):
     return f"{DIAS[fecha.weekday()].capitalize()} {fecha.day} de {MESES[fecha.month - 1]} de {fecha.year}"
 
 
-def _titulo_app():
-    """Nombre de la app con la marca final resaltada: 'Servicio y mantenimiento <martinBlue>'."""
-    if NOMBRE_APP.endswith(NOMBRE_MARCA):
-        base = NOMBRE_APP[: -len(NOMBRE_MARCA)].rstrip()
-        return f'{escape(base)} <span class="sa-marca-nombre">{escape(NOMBRE_MARCA)}</span>'
-    return escape(NOMBRE_APP)
-
-
 def encabezado(hoy):
-    """Banda azul marino con el nombre de la app (sin logos de marcas)."""
+    """Banda azul marino con el logo propio, «Agencia de servicio» y la fecha (sin logos de marcas de autos)."""
     st.html(
-        f'<div class="sa-encabezado"><div class="sa-marca">'
+        f'<div class="sa-encabezado">'
         f'<div class="sa-logo"><img src="{_url_con_version(IMAGEN_LOGO)}" alt="Logo de {escape(NOMBRE_MARCA)}"></div>'
-        f'<div><div class="sa-titulo-app">{_titulo_app()}</div>'
-        f'<div class="sa-subtitulo-app">Agencia de servicio · demo con datos ficticios, no oficial</div></div>'
-        f'</div><div class="sa-fecha">{fecha_larga(hoy)}</div></div>'
+        f'<div class="sa-titulo-app">Agencia de servicio</div>'
+        f'<div class="sa-fecha">{fecha_larga(hoy)}</div></div>'
     )
 
 
