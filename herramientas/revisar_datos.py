@@ -17,6 +17,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
+# Se usa el mismo reloj que la app (hora de Ciudad de México), no el de la máquina que ejecuta la revisión
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import config  # noqa: E402
+
 # Carpeta datos/ relativa a este archivo, para que funcione desde cualquier directorio
 CARPETA_DATOS = Path(__file__).resolve().parent.parent / "datos"
 
@@ -101,7 +106,7 @@ def main():
     historial = leer_csv("historial.csv")
     ids_autos = {fila["id_automovil"] for fila in leer_csv("automoviles.csv")}
     ids_servicios = {fila["id_servicio"] for fila in leer_csv("servicios.csv")}
-    hoy = date.today()
+    hoy = config.hoy()
 
     revisiones = [
         ("Servicios realizados sin fecha futura", revisar_fechas_futuras(historial, hoy)),
